@@ -1,0 +1,159 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f0f2f5;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#fff;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#1877f2;
+}
+
+.nav-links a{
+    margin-left:20px;
+    text-decoration:none;
+    color:#333;
+}
+
+/* PROFILE HEADER */
+.profile-header{
+    width:100%;
+    margin-bottom:40px;
+}
+
+.cover-photo img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+/* PROFILE INFO */
+.profile-info{
+    width:80%;
+    margin:auto;
+    position:relative;
+    margin-top:-60px;
+    display:flex;
+    align-items:center;
+}
+
+.profile-image img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:5px solid #fff;
+}
+
+.profile-details{
+    margin-left:30px;
+}
+
+.profile-details h2{
+    margin-bottom:5px;
+}
+
+.bio{
+    color:#555;
+    margin-bottom:15px;
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    gap:30px;
+    margin-bottom:15px;
+}
+
+.stats div{
+    text-align:center;
+}
+
+.stats strong{
+    display:block;
+    font-size:18px;
+}
+
+.stats span{
+    font-size:14px;
+    color:#777;
+}
+
+/* BUTTON */
+.edit-btn{
+    padding:8px 15px;
+    background:#1877f2;
+    border:none;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.edit-btn:hover{
+    background:#145dbf;
+}
+
+/* POSTS GRID */
+.posts-section{
+    width:80%;
+    margin:auto;
+}
+
+.posts-section h3{
+    margin-bottom:20px;
+}
+
+.posts-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.grid-item{
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.grid-item img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:0.3s;
+}
+
+.grid-item img:hover{
+    transform:scale(1.05);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .profile-info{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .profile-details{
+        margin-left:0;
+        margin-top:20px;
+    }
+
+    .posts-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}

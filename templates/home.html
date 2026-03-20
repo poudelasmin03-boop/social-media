@@ -1,0 +1,370 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SocialApp</title>
+    <style>
+      *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#f0f2f5;
+}
+
+/* NAVBAR */
+.navbar{
+    position:sticky;
+    top:0;
+    background:#fff;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#1877f2;
+}
+
+.search input{
+    padding:8px 15px;
+    border-radius:20px;
+    border:1px solid #ddd;
+    width:250px;
+}
+
+.nav-links a{
+    margin-left:20px;
+    text-decoration:none;
+    color:#333;
+}
+
+/* LAYOUT */
+.container{
+    display:flex;
+    padding:20px 60px;
+}
+
+/* LEFT SIDEBAR */
+.left-sidebar{
+    width:25%;
+}
+
+.profile-card{
+    background:#fff;
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.profile-card img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin-bottom:10px;
+}
+
+.left-sidebar ul{
+    list-style:none;
+}
+
+.left-sidebar ul li{
+    padding:10px;
+    background:#fff;
+    margin-bottom:10px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.left-sidebar ul li:hover{
+    background:#e4e6eb;
+}
+
+/* MAIN FEED */
+.main-feed{
+    width:50%;
+    padding:0 20px;
+}
+
+/* CREATE POST */
+.create-post{
+    background:#fff;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.create-post input[type="text"]{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+
+.create-post button{
+    padding:8px 15px;
+    background:#1877f2;
+    border:none;
+    color:#fff;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* POST CARD */
+.post-card{
+    background:#fff;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.post-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.post-user{
+    display:flex;
+    align-items:center;
+}
+
+.post-user img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    margin-right:10px;
+}
+
+/* 3 DOT MENU */
+.post-menu{
+    position:relative;
+}
+
+.menu-btn{
+    background:none;
+    border:none;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.dropdown{
+    position:absolute;
+    right:0;
+    top:30px;
+    background:#fff;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    border-radius:8px;
+    width:120px;
+    display:none;
+}
+
+.dropdown a{
+    display:block;
+    padding:10px;
+    text-decoration:none;
+    color:#333;
+}
+
+.dropdown a:hover{
+    background:#f0f2f5;
+}
+
+.show{
+    display:block;
+}
+
+.post-image{
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.post-actions{
+    display:flex;
+    justify-content:space-around;
+    margin-top:10px;
+}
+
+/* RIGHT SIDEBAR */
+.right-sidebar{
+    width:25%;
+}
+
+.suggestion{
+    background:#fff;
+    padding:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+.suggestion img{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+}
+
+.suggestion button{
+    background:#1877f2;
+    color:#fff;
+    border:none;
+    padding:5px 10px;
+    border-radius:5px;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">SocialApp</div>
+
+    <div class="search">
+        <input type="text" placeholder="Search...">
+    </div>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="{% url 'profile' %}"></a>
+         <a href="{% url 'register' %}">Register</a>
+          <a href="{% url 'login' %}">Login</a>
+       
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="left-sidebar">
+        <div class="profile-card">
+            {% if profile.p_images %}
+              <img src="{{ profile.p_images.url }}">
+
+              {% else %}
+                <img src="{% static 'images/default.png' %}">
+
+                {% endif %}
+               
+            <h3>{{ request.user.username }}</h3>
+            <p>Welcome back 👋</p>
+        </div>
+
+        <ul>
+            <li>🏠 Feed</li>
+            <li>👥 Friends</li>
+            <li>📸 Photos</li>
+            <li>⚙ Settings</li>
+        </ul>
+    </div>
+
+
+    <!-- MAIN FEED -->
+    <div class="main-feed">
+
+        <!-- CREATE POST BOX -->
+        <div class="create-post">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="text" name="title" placeholder="What's on your mind?" required>
+                <input type="file" name="images">
+                <button type="submit">Post</button>
+            </form>
+        </div>
+
+
+        <!-- POSTS -->
+        {% for post in posts %}
+        <div class="post-card">
+
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="{% static 'images/default.png' %}">
+                    <h4>{{ post.user.username }}</h4>
+                </div>
+
+                {% if post.user == request.user %}
+                <div class="post-menu">
+                    <button class="menu-btn" onclick="toggleMenu(this)">⋮</button>
+                    <div class="dropdown">
+                        <a href="{% url 'delete_post' post.id %}">🗑 Delete</a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <p class="post-title">{{ post.title }}</p>
+
+            {% if post.images %}
+            <img src="{{ post.images.url }}" class="post-image">
+            {% endif %}
+
+            <div class="post-actions">
+                <button>❤️ Like</button>
+                <button>💬 Comment</button>
+                <button>↗ Share</button>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="right-sidebar">
+        <h3>Suggestions</h3>
+
+        <div class="suggestion">
+            <img src="{% static 'images/default.png' %}">
+            <span>User1</span>
+            <button>Follow</button>
+        </div>
+
+        <div class="suggestion">
+            <img src="{% static 'images/default.png' %}">
+            <span>User2</span>
+            <button>Follow</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleMenu(button){
+    const dropdown = button.nextElementSibling;
+
+    document.querySelectorAll('.dropdown').forEach(menu => {
+        if(menu !== dropdown){
+            menu.classList.remove("show");
+        }
+    });
+
+    dropdown.classList.toggle("show");
+}
+
+window.onclick = function(e){
+    if(!e.target.matches('.menu-btn')){
+        document.querySelectorAll('.dropdown').forEach(menu => {
+            menu.classList.remove("show");
+        });
+    }
+}
+</script>
+
+</body>
+</html>
